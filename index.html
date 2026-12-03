@@ -329,7 +329,7 @@ footer a{color:#fff}
     <h2>Let's build something reliable</h2>
     <p>I'm happy to walk through any of these systems in detail, including the architecture decisions, trade-offs and code structure.</p>
     <p>priyachavadiya28@gmail.com<br><a href="https://linkedin.com/in/priya-chavadiya-2a34a0138">linkedin.com/in/priya-chavadiya-2a34a0138</a></p>
-    <div class="ctas"><button class="btn" id="copy" type="button">Copy email address</button></div>
+    <div class="ctas"><a class="btn" href="mailto:priyachavadiya28@gmail.com?subject=Your%20portfolio">Email me</a><button class="btn ghost" id="copy" type="button">Copy email address</button></div>
     <div class="copied" id="copied" aria-live="polite"></div>
    </div>
    <div>
@@ -390,6 +390,15 @@ const sk=[
  ["Tools","Git, Azure DevOps, Bitbucket, TFS, SVN, Visual Studio, VS Code, SSMS, pgAdmin, Jira, Confluence"]
 ];
 document.getElementById('sk').innerHTML=sk.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');if(!a)return;
+ const id=a.getAttribute('href').slice(1),t=id?document.getElementById(id):null;if(!t)return;
+ e.preventDefault();
+ t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+ try{history.replaceState(null,'','#'+id);}catch(err){}
+ if(id==='contact')setTimeout(()=>document.getElementById('copy').focus({preventScroll:true}),500);
+});
 
 const email="priyachavadiya28@gmail.com",msg=document.getElementById('copied');
 document.getElementById('copy').addEventListener('click',async()=>{
