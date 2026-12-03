@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Priya Kathiria Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a senior engineer's case-study book, corporate and composed
+   IDEA an annual report: deep-teal cover, ruled figures, architecture drawn as exhibits
+   PICTURE dark cover with monogram and figures, then an eight-year career band at true scale
+   COLOUR white ground, ink #14161a, deep teal #0b5d63, cover #0a3a3f, warm accent #c98a3d; night #0d1416
+   TYPE Libre Caslon Text for titles + Inter for text
+   LAYOUT sticky bar; cover with pitch left, figures right; case studies text beside diagram; stack under 600px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8eeee);--mut:light-dark(#555b61,#9fb0b2);--rule:light-dark(#dfe3e6,#24333a);--teal:light-dark(#0b5d63,#4fb9be);--tint:light-dark(#f2f7f7,#121f26);--chip:light-dark(#f4f6f7,#18262d);--card:light-dark(#ffffff,#15232a);--cover:#0a3a3f;--gold:#d39a4c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,5vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.2vw,38px);margin-bottom:8px}
+h3{font-size:clamp(22px,2.4vw,27px)}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--teal)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+/* sticky bar */
+.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--cover) 94%,transparent);backdrop-filter:blur(8px);color:#fff;padding-inline:max(5vw,16px)}
+.bar .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.mark{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;flex:none}
+.mono{width:38px;height:38px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;font:700 15px "Libre Caslon Text",Georgia,serif;color:var(--gold)}
+.mark span{font-weight:600;font-size:15px}
+.nav{display:flex;gap:22px;overflow-x:auto;margin-left:auto;font-size:14px}
+.nav a{flex:none;color:#d7e6e7;text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}
+.nav a:hover{color:#fff;border-color:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:3px;font:600 14px Inter,sans-serif;text-decoration:none;cursor:pointer;border:1.5px solid var(--gold);background:var(--gold);color:#1a1205;flex:none}
+.btn:hover{background:#e2ad63}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.btn.ghost:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+/* cover */
+.cover{background:var(--cover);color:#fff;position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;right:-120px;top:-120px;width:520px;height:520px;border-radius:50%;border:1px solid rgba(211,154,76,.25);box-shadow:0 0 0 60px rgba(255,255,255,.02),0 0 0 120px rgba(255,255,255,.015);pointer-events:none}
+.top{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}
+.kicker{font-size:15px;color:var(--gold);font-weight:600;margin-bottom:14px}
+.cover h1{font-size:clamp(40px,6vw,64px);line-height:1.02}
+.pitch{font-family:"Libre Caslon Text",Georgia,serif;font-style:italic;font-size:clamp(19px,2.1vw,23px);line-height:1.4;color:#e7f0f0;margin:18px 0 22px;max-width:34ch}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.pills span{font-size:13px;padding:5px 12px;border:1px solid rgba(255,255,255,.28);border-radius:20px;color:#e7f0f0;white-space:nowrap}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.figs{display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--gold)}
+.figs div{display:grid;grid-template-columns:5.2rem minmax(0,1fr);align-items:baseline;gap:14px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.figs b{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:clamp(36px,4.4vw,48px);line-height:1;color:var(--gold)}
+.figs span{font-size:15px;color:#cfe0e1}
+/* career */
+.career h2{font-size:24px;margin-bottom:16px}
+.track{position:relative;height:100px;background:var(--tint);border-radius:4px}
+.seg{position:absolute;top:0;bottom:0;border-left:2px solid var(--bg);padding:12px;overflow:hidden;color:#fff;font-size:14px;line-height:1.3}
+.seg b{display:block;font-weight:600}
+.seg span{opacity:.85}
+.axis{position:relative;height:28px;font-size:13px;color:var(--mut)}
+.axis i{position:absolute;top:6px;font-style:normal;transform:translateX(-50%);white-space:nowrap}
+.axis i::before{content:"";position:absolute;left:50%;top:-6px;height:5px;border-left:1px solid var(--mut)}
+/* case studies */
+.intro{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 40px;margin-bottom:22px}
+.meta{font-size:14px;color:var(--mut);margin:8px 0 14px}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,52px);padding:38px 0;border-top:1px solid var(--rule)}
+.case:first-of-type{border-top:2px solid var(--ink)}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--teal);margin-bottom:8px}
+.case ul{margin:0 0 16px;padding-left:18px}
+.case li{margin-bottom:6px}
+.case li::marker{color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;background:var(--chip);border:1px solid var(--rule);border-radius:3px;padding:3px 8px;white-space:nowrap}
+.dia{background:var(--tint);border:1px solid var(--rule);border-radius:6px;padding:22px;align-self:start}
+.dia h4{margin:0 0 12px;font:600 14px/1.3 Inter,sans-serif;color:var(--teal)}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin-bottom:16px}
+.flow:last-of-type{margin-bottom:0}
+.st{flex:1 1 110px;background:var(--card);border:1px solid var(--rule);border-top:3px solid var(--teal);border-radius:3px;padding:8px 10px;font-size:14px;line-height:1.35}
+.st b{display:block;font-weight:600}
+.st small{color:var(--mut);font-size:13px}
+.st.q{border-top-color:var(--gold)}
+.ar{flex:none;align-self:center;color:var(--teal);font-size:18px}
+.cap{font-size:13px;color:var(--mut);margin:12px 0 0}
+/* more projects */
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{min-height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--rule);background:var(--card);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.filters button:hover{border-color:var(--teal)}
+.filters button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.pj{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:22px;transition:border-color .2s,transform .2s}
+.pj:hover{border-color:var(--teal);transform:translateY(-2px)}
+.pj .tag{color:var(--gold);color:light-dark(#9a6420,var(--gold))}
+.pj h3{font-size:21px}
+.pj p{font-size:15px;margin:8px 0 10px}
+/* skills */
+.sk{border-top:2px solid var(--ink);margin:0}
+.sk div{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:16px;padding:13px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.sk dt{font-weight:600}
+.sk dd{margin:0}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;margin-top:14px}
+.how div{border-top:2px solid var(--gold);padding-top:16px}
+.how h3{font-size:20px;margin-bottom:6px}
+.how p{font-size:15px}
+/* footer */
+footer{background:var(--cover);color:#fff}
+.foot{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:start}
+footer h2{color:#fff;font-size:clamp(30px,4vw,44px)}
+footer p{color:#d7e6e7}
+footer a{color:#fff}
+.cert{display:flex;gap:16px;align-items:center;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:18px}
+.cert svg{flex:none}
+.cert b{display:block;font-size:16px}
+.cert span{font-size:14px;color:#cfe0e1}
+.copied{font-size:14px;color:var(--gold);min-height:22px;margin-top:8px}
+.fine{border-top:1px solid rgba(255,255,255,.15);margin-top:36px;padding-top:16px;font-size:13px;color:#a9c4c6}
+@media(max-width:860px){.top,.case,.foot{grid-template-columns:minmax(0,1fr)}.nav{display:none}.bar .btn{margin-left:auto}}
+@media(max-width:600px){
+ .track{height:auto;display:grid;gap:2px;background:none}
+ .seg{position:static;width:auto!important;border-left:0;border-radius:3px}
+ .axis{display:none}
+ .sk div{grid-template-columns:minmax(0,1fr);gap:2px}
+ .mark span{display:none}
+ .cover::after{display:none}
+}
+@media(prefers-reduced-motion:no-preference){.seg{animation:grow .7s ease-out both}@keyframes grow{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pj{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="bar">
+ <div class="wrap">
+  <a class="mark" href="#top"><span class="mono">PK</span><span>Priya Kathiria</span></a>
+  <nav class="nav" aria-label="Sections">
+   <a href="#featured">Featured work</a><a href="#more">Projects</a><a href="#skills">Skills</a><a href="#approach">Approach</a>
+  </nav>
+  <a class="btn" href="#contact">Get in touch</a>
+ </div>
+</div>
+
+<header class="band cover" id="top">
+ <div class="wrap top">
+  <div>
+   <div class="kicker">Senior Software Engineer · .NET Full Stack</div>
+   <h1>Priya Kathiria</h1>
+   <p class="pitch">I design and build enterprise .NET systems, from the first architecture decision to production.</p>
+   <div class="pills">
+    <span>Sole developer, architecture to deployment</span>
+    <span>Backend team lead</span>
+    <span>CQRS · Clean Architecture</span>
+    <span>AWS Certified AI Practitioner</span>
+   </div>
+   <div class="ctas">
+    <a class="btn" href="#featured">View case studies</a>
+    <a class="btn ghost" href="https://linkedin.com/in/priya-chavadiya-2a34a0138">LinkedIn profile</a>
+   </div>
+  </div>
+  <div class="figs">
+   <div><b>8+</b><span>years building enterprise web applications</span></div>
+   <div><b>9</b><span>production projects shown here</span></div>
+   <div><b>5</b><span>industries: fintech, logistics, tax, construction, nonprofit</span></div>
+  </div>
+ </div>
+</header>
+
+<section class="band career" aria-label="Career timeline">
+ <div class="wrap">
+  <h2>Career, 2018 to now</h2>
+  <div class="track" id="track"></div>
+  <div class="axis" id="axis"></div>
+ </div>
+</section>
+
+<main>
+<section class="band" id="featured" style="padding-top:0">
+ <div class="wrap">
+  <div class="intro">
+   <h2>Featured work</h2>
+   <p class="meta" style="margin:0">Client code is confidential, so each case study covers the problem, my role and the architecture.</p>
+  </div>
+
+  <article class="case">
+   <div>
+    <span class="tag">Enterprise security · current</span>
+    <h3>Document Storage System</h3>
+    <div class="meta">Secure document management platform · sole developer</div>
+    <p>A document platform with personal, team, project and company spaces. Access depends on membership, files live in S3, and external clients get password-protected share links that expire.</p>
+    <ul>
+     <li>I owned the whole project, from architecture to deployment.</li>
+     <li>I built .NET Core REST APIs around a central permission engine, so every space and file checks access in one place.</li>
+     <li>Uploads land in an S3 quarantine bucket and a .NET Core background worker scans them with ClamAV before release.</li>
+     <li>I implemented expiring share links, argon2id password hashing, Redis sessions, audit logging and a 30-day recycle bin with EF Core.</li>
+     <li>Tests use Vitest and Playwright, and CI runs on GitHub Actions.</li>
+    </ul>
+    <div class="chips"><span>.NET Core Web API</span><span>EF Core</span><span>PostgreSQL 16</span><span>Redis 7</span><span>React 19</span><span>AWS S3 + KMS</span><span>MinIO</span><span>ClamAV</span><span>Docker</span><span>GitHub Actions</span></div>
+   </div>
+   <div class="dia">
+    <h4>Request path</h4>
+    <div class="flow">
+     <div class="st"><b>React 19 app</b><small>spaces, sharing UI</small></div><span class="ar">→</span>
+     <div class="st"><b>.NET Core API</b><small>Redis sessions</small></div><span class="ar">→</span>
+     <div class="st"><b>Permission engine</b><small>membership rules</small></div><span class="ar">→</span>
+     <div class="st"><b>PostgreSQL</b><small>metadata, audit log</small></div>
+    </div>
+    <h4>Upload path</h4>
+    <div class="flow">
+     <div class="st q"><b>S3 quarantine</b><small>KMS encrypted</small></div><span class="ar">→</span>
+     <div class="st"><b>Background worker</b><small>.NET Core</small></div><span class="ar">→</span>
+     <div class="st"><b>ClamAV scan</b><small>clean or rejected</small></div><span class="ar">→</span>
+     <div class="st"><b>S3 storage</b><small>available to space</small></div>
+    </div>
+    <h4>External sharing</h4>
+    <div class="flow">
+     <div class="st"><b>Share link</b><small>expiry date</small></div><span class="ar">→</span>
+     <div class="st"><b>Password check</b><small>argon2id</small></div><span class="ar">→</span>
+     <div class="st"><b>Audited download</b><small>logged access</small></div>
+    </div>
+    <p class="cap">Simplified diagram. Nothing reaches users until the virus scan passes.</p>
+   </div>
+  </article>
+
+  <article class="case">
+   <div>
+    <span class="tag">Nonprofit · team lead</span>
+    <h3>RodeoHouston</h3>
+    <div class="meta">Houston Livestock Show and Rodeo platform · backend team lead</div>
+    <p>A platform for the Houston Livestock Show and Rodeo that covers event operations, volunteers and scholarships.</p>
+    <ul>
+     <li>I led the backend team, giving technical guidance so the project was delivered on time.</li>
+     <li>I designed and built the backend REST APIs from scratch in C# and .NET 8.</li>
+     <li>I chose CQRS to keep the architecture scalable, maintainable and well structured.</li>
+     <li>I wrote and maintained xUnit tests, reviewed code and set coding standards.</li>
+     <li>I worked with cross-functional teams on requirements and technical problems.</li>
+    </ul>
+    <div class="chips"><span>C#</span><span>.NET 8</span><span>Web API</span><span>CQRS</span><span>SQL</span><span>React</span><span>xUnit</span></div>
+   </div>
+   <div class="dia">
+    <h4>CQRS: writes and reads take separate paths</h4>
+    <div class="flow">
+     <div class="st"><b>React client</b></div><span class="ar">→</span>
+     <div class="st"><b>.NET 8 API controllers</b><small>thin endpoints</small></div>
+    </div>
+    <div class="flow">
+     <div class="st"><b>Commands</b><small>create, update volunteers, events, scholarships</small></div><span class="ar">→</span>
+     <div class="st"><b>Command handlers</b><small>validation, business rules</small></div><span class="ar">→</span>
+     <div class="st"><b>SQL</b></div>
+    </div>
+    <div class="flow">
+     <div class="st q"><b>Queries</b><small>lists, lookups, reports</small></div><span class="ar">→</span>
+     <div class="st q"><b>Query handlers</b><small>read-optimised</small></div><span class="ar">→</span>
+     <div class="st q"><b>SQL</b></div>
+    </div>
+    <p class="cap">Handlers are small and unit-tested in isolation with xUnit.</p>
+   </div>
+  </article>
+
+  <article class="case">
+   <div>
+    <span class="tag">Fintech · Bahrain</span>
+    <h3>BFC Group Holdings</h3>
+    <div class="meta">Money transfer and currency exchange · backend developer</div>
+    <p>A money transfer and currency exchange platform with separate portals for customers and organisations.</p>
+    <ul>
+     <li>I built .NET Core Web APIs end to end and maintained SQL Server and PostgreSQL queries.</li>
+     <li>I implemented AWS Lambda functions and moved configuration into AWS Secrets Manager and Parameter Store.</li>
+     <li>I integrated the KNET and Benefit payment gateways, plus Shufti Pro for KYC checks.</li>
+     <li>I wrote unit tests in xUnit on the backend and Jasmine on the Angular 14 frontend.</li>
+    </ul>
+    <div class="chips"><span>.NET Core 8</span><span>Microservices</span><span>PostgreSQL</span><span>SQL Server</span><span>Angular 14</span><span>AWS Lambda</span><span>Cognito</span><span>S3</span><span>Secrets Manager</span><span>Azure</span></div>
+   </div>
+   <div class="dia">
+    <h4>Service landscape</h4>
+    <div class="flow">
+     <div class="st"><b>Customer portal</b><small>Angular 14</small></div>
+     <div class="st"><b>Organisation portal</b><small>Angular 14</small></div>
+    </div>
+    <div class="flow">
+     <div class="st"><b>AWS Cognito</b><small>sign-in</small></div><span class="ar">→</span>
+     <div class="st"><b>.NET Core microservices</b><small>transfers, exchange, accounts</small></div><span class="ar">→</span>
+     <div class="st"><b>SQL / PostgreSQL</b></div>
+    </div>
+    <div class="flow">
+     <div class="st q"><b>KNET · Benefit</b><small>payment gateways</small></div>
+     <div class="st q"><b>Shufti Pro</b><small>KYC verification</small></div>
+     <div class="st q"><b>Lambda · Secrets Manager</b><small>jobs, config</small></div>
+    </div>
+    <p class="cap">Simplified diagram. Gold-topped boxes are external services and AWS integrations.</p>
+   </div>
+  </article>
+ </div>
+</section>
+
+<section class="band" id="more" style="background:var(--tint)">
+ <div class="wrap">
+  <div class="intro">
+   <div><h2>More projects</h2><p class="meta" style="margin:0">Earlier work across logistics, fintech, tax and construction.</p></div>
+   <div class="filters" id="filters" role="group" aria-label="Filter projects by industry"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<section class="band" id="skills">
+ <div class="wrap">
+  <h2>Skills</h2>
+  <dl class="sk" id="sk"></dl>
+ </div>
+</section>
+
+<section class="band" id="approach" style="background:var(--tint)">
+ <div class="wrap">
+  <h2>How I work</h2>
+  <div class="how">
+   <div><h3>Architecture first</h3><p>I set a structure before writing features: CQRS and Clean Architecture on .NET 8, one permission engine instead of checks scattered across endpoints, and background workers for slow or risky jobs.</p></div>
+   <div><h3>Tested and reviewed</h3><p>I write xUnit and Jasmine unit tests, use Vitest and Playwright on the frontend, lead code reviews and set the team's coding standards.</p></div>
+   <div><h3>AI-assisted, human-checked</h3><p>I use Claude Code, MCP and Agent Skills every day for design, coding and testing, and I review AI-generated code for correctness and security. I also integrate LLMs (Claude, Gemini, GPT) into applications.</p></div>
+   <div><h3>Leading and mentoring</h3><p>I've led a backend team, trained a fresher and mentored junior developers, and I work in Agile/Scrum with cross-functional teams.</p></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="band" id="contact">
+ <div class="wrap">
+  <div class="foot">
+   <div>
+    <h2>Let's build something reliable</h2>
+    <p>I'm happy to walk through any of these systems in detail, including the architecture decisions, trade-offs and code structure.</p>
+    <p>priyachavadiya28@gmail.com<br><a href="https://linkedin.com/in/priya-chavadiya-2a34a0138">linkedin.com/in/priya-chavadiya-2a34a0138</a></p>
+    <div class="ctas"><button class="btn" id="copy" type="button">Copy email address</button></div>
+    <div class="copied" id="copied" aria-live="polite"></div>
+   </div>
+   <div>
+    <div class="cert">
+     <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="#d39a4c" stroke-width="2"/><path d="M15 27l7 7 15-16" fill="none" stroke="#d39a4c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+     <div><b>AWS Certified AI Practitioner</b><span>Amazon Web Services</span></div>
+    </div>
+    <div class="cert" style="margin-top:12px">
+     <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="none" stroke="#d39a4c" stroke-width="2"/><path d="M14 24l12-7 12 7-12 7z M19 27v6c4 3 10 3 14 0v-6" fill="none" stroke="#d39a4c" stroke-width="2.4" stroke-linejoin="round"/></svg>
+     <div><b>B.Tech, Information Technology</b><span>Bachelor of Technology</span></div>
+    </div>
+   </div>
+  </div>
+  <div class="fine">Priya Kathiria · Senior Software Engineer · Ahmedabad, India</div>
+ </div>
+</footer>
+
+<script>
+{
+const jobs=[
+ {t:"Software Intern",c:"Amnex Info Technologies",s:2018.0,e:2018.33},
+ {t:"Jr. Software Developer",c:"Amnex Info Technologies",s:2018.33,e:2020.58},
+ {t:"Software Developer",c:"Dev Information Technology",s:2020.75,e:2021.33},
+ {t:"Software Engineer",c:"Cygnet InfoTech",s:2021.33,e:2022.25},
+ {t:"Senior Software Engineer",c:"Bacancy Services",s:2022.25,e:2026.92}
+];
+const shades=["#6f9a9d","#4a8185","#2f7277","#1a666b","#0b5d63"];
+const S=2018,E=2027,pct=v=>((v-S)/(E-S)*100);
+document.getElementById('track').innerHTML=jobs.map((j,i)=>`<div class="seg" style="left:${pct(j.s)}%;width:${pct(j.e)-pct(j.s)}%;background:${shades[i]};animation-delay:${i*.12}s" title="${j.t}, ${j.c}"><b>${j.t}</b><span>${j.c}</span></div>`).join('');
+let ax='';for(let y=S;y<=2026;y++)ax+=`<i style="left:${pct(y)}%">${y}</i>`;
+document.getElementById('axis').innerHTML=ax;
+
+const more=[
+ {n:"SRL Systems",i:"Logistics",d:"An in-house inventory system that generates orders, tracks truckloads and shipments, and schedules pickups.",r:"I analysed requirements and built Web APIs and MVC modules end to end with Entity Framework, and maintained the SQL queries.",k:["ASP.NET MVC 4","Web API","Entity Framework","SQL","Task Scheduler"]},
+ {n:"ITMS Vehicle Tracking",i:"Logistics",d:"A GPS-based transport management system with GIS and Google Maps for real-time vehicle tracking, trip scheduling, incident setup and ETA calculation for LED and TV displays.",r:"I turned business requirements into MVC features, helped design them, and maintained PostgreSQL and SQL Server queries.",k:["ASP.NET MVC","Web API","Socket listener","PostgreSQL","Kendo UI","Tableau"]},
+ {n:"ThankuCash",i:"Fintech",d:"A merchant deals and discounts platform in Nigeria, Kenya and Ghana, where banks provide rewards for merchants.",r:"I built .NET Core Web APIs end to end and maintained MySQL queries. I also trained a fresher, guided juniors and did code reviews.",k:[".NET Core","Web API","MySQL","Angular 4","Entity Framework"]},
+ {n:"Aeolus",i:"Tax",d:"Document and deadline management for tax firms, with configurable reminders.",r:"I built the web application with ASP.NET Core Web APIs and the frontend, and maintained SQL Server queries.",k:["ASP.NET Core","ADO.NET","Web API","SQL Server","Angular 4"]},
+ {n:"R7 UKVAT",i:"Tax",d:"VAT return filing software that transforms raw data according to government rules and submits returns to the government portal.",r:"I built the web application in ASP.NET MVC with the frontend, and maintained SQL Server queries.",k:["ASP.NET MVC","ADO.NET","Web API","SQL Server","jQuery"]},
+ {n:"Park Square Homes",i:"Construction",d:"Paperless management for US residential construction: e-signed contracts, vendor tenders, invoices and a buyer portal.",r:"I developed features in ASP.NET MVC and DevExtreme, fixed bugs regularly and maintained SQL Server queries.",k:["ASP.NET MVC","DevExtreme","Adobe Sign","SQL Server"]}
+];
+const cats=["All",...new Set(more.map(p=>p.i))];
+let cur="All";
+const fEl=document.getElementById('filters'),gEl=document.getElementById('grid');
+const render=()=>{
+ fEl.innerHTML=cats.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===cur}">${c}</button>`).join('');
+ gEl.innerHTML=more.filter(p=>cur==="All"||p.i===cur).map(p=>`<div class="pj"><span class="tag">${p.i}</span><h3>${p.n}</h3><p>${p.d}</p><p><b>My role:</b> ${p.r}</p><div class="chips">${p.k.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('');
+};
+fEl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.c;render();});
+render();
+
+const sk=[
+ ["Backend","C#, ASP.NET MVC, ASP.NET Core MVC and Web API, .NET 8, Entity Framework, ADO.NET, LINQ, CQRS, Clean Architecture, microservices"],
+ ["Frontend","JavaScript, jQuery, HTML, CSS, Bootstrap, Kendo UI, DevExtreme, Angular (v4 to v14), React (basic)"],
+ ["AI-assisted development","Claude Code, Model Context Protocol (MCP), Agent Skills (Anthropic-certified), LLM integration with Claude, Gemini and GPT"],
+ ["Databases and caching","MS SQL Server, PostgreSQL, MySQL, Redis"],
+ ["Cloud and DevOps","AWS (Lambda, Cognito, S3, KMS, Secrets Manager, Parameter Store), Azure, Docker, GitHub Actions"],
+ ["Testing","xUnit, Jasmine, Vitest, Playwright"],
+ ["Tools","Git, Azure DevOps, Bitbucket, TFS, SVN, Visual Studio, VS Code, SSMS, pgAdmin, Jira, Confluence"]
+];
+document.getElementById('sk').innerHTML=sk.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+
+const email="priyachavadiya28@gmail.com",msg=document.getElementById('copied');
+document.getElementById('copy').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(email);msg.textContent="Email address copied.";}
+ catch(e){msg.textContent="Copy isn't available here. The address is "+email+".";}
+});
+}
+</script>
+</body>
+</html>
